@@ -1,0 +1,22 @@
+# Large media files (host these on Google Drive, Dropbox, or a CDN instead)
+public/videos/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Vite cache
+.vite/
+
+# macOS junk
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Local env files
+.env
+.env.local
