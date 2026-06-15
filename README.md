@@ -118,8 +118,4 @@ This was my first React project, so a lot of things clicked here for the first t
 - [ ] Dark mode toggle
 - [ ] Deployment to Vercel or Netlify
 
----
 
-## About the developer
-
-Built by Patrick Mulikuza — a first-time React developer learning by doing. This portfolio was built for a friend, which made it a lot more fun to ship.
