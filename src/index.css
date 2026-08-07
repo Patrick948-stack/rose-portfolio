@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
-/* Tell Tailwind what font-serif and font-sans mean */
+/* Editorial serif headings, clean sans body, mono for metadata/UI labels */
 @theme {
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-black: #09070f;      /* Deep Velvet — main background */
+  --color-charcoal: #13111c;   /* Midnight Black — card background */
+  --color-secondary: #a78bfa;  /* Amethyst Glow — secondary text/highlights */
+  --color-soft-white: #ede9fe; /* Pure Lavender — primary text */
+
+  --color-accent: #8b5cf6;     /* Cyber Purple — active states, borders, accents */
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* @layer base: Tailwind's utilities live in @layer utilities, and unlayered
+   CSS always wins over layered CSS regardless of selector specificity — so
+   an unlayered `* { margin: 0 }` here would silently beat every mx-auto,
+   my-*, etc. on the page. Layering this reset lets utilities override it. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-black);
+    color: var(--color-soft-white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Looping gradient sweep, two applications:
+   - .animated-gradient: accent <-> secondary, both vivid, so gradient text
+     (hero name, section titles, card titles) never dips into an
+     illegible-against-black stop.
+   - .card-glow: accent -> card background exactly as specced, so the ring
+     reads as a glow that emerges from the card rather than text. */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-body {
-  background-color: #0a0a0a;
-  color: #ffffff;
-  font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
-  padding-left: 2rem;
-  padding-right: 2rem;
+.animated-gradient {
+  background: linear-gradient(270deg, var(--color-accent), var(--color-secondary), var(--color-accent));
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gradient ring on card hover: an inset pseudo-element masked down to just
+   the border, so the base 1px border stays a plain color at rest. */
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(270deg, var(--color-accent), var(--color-charcoal));
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card-glow:hover::before {
+  opacity: 1;
 }

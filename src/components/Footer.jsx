@@ -2,10 +2,10 @@ import { developper, personal, socials } from '../constants'
 
 const Footer = () => {
   return (
-    <footer className="py-16 border-t border-gray-800 bg-gray-950 flex flex-col sm:flex-row justify-center items-center gap-4">
+    <footer className="py-16 border-t border-accent/20 bg-charcoal flex flex-col sm:flex-row justify-center items-center gap-4">
       <div className="max-w-4xl mx-auto px-8 md:px-16 w-full flex flex-col md:flex-row items-center justify-between gap-6">
 
-        <p className="text-gray-600 text-xs">
+        <p className="text-secondary/70 text-xs">
           © {new Date().getFullYear()} {personal.name}. Made by Patrick MM with ♥. All rights reserved.
         </p>
 
@@ -14,7 +14,7 @@ const Footer = () => {
             href={developper.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="text-gray-600 text-xs uppercase tracking-widest hover:text-amber-400 transition-colors"
+            className="text-secondary/70 font-mono text-xs uppercase tracking-widest hover:text-accent transition-colors"
           >
             LinkedIn
           </a>
@@ -22,7 +22,7 @@ const Footer = () => {
             href={developper.instagram}
             target="_blank"
             rel="noreferrer"
-            className="text-gray-600 text-xs uppercase tracking-widest hover:text-amber-400 transition-colors"
+            className="text-secondary/70 font-mono text-xs uppercase tracking-widest hover:text-accent transition-colors"
           >
             Instagram
           </a>
@@ -30,7 +30,7 @@ const Footer = () => {
             href={developper.github}
             target="_blank"
             rel="noreferrer"
-            className="text-gray-600 text-xs uppercase tracking-widest hover:text-amber-400 transition-colors"
+            className="text-secondary/70 font-mono text-xs uppercase tracking-widest hover:text-accent transition-colors"
           >
             Github
           </a>

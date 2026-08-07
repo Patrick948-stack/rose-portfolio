@@ -1,5 +1,5 @@
 export const personal = { 
-  name: "Rosemary Mbao Samantha", 
+  name: "Rosemary Mbao", 
   title: "Student Journalist & Audio Storyteller", 
   tagline: "Exploring global perspectives, student life, and mental health through broadcast storytelling.", 
   email: "rosemarysamanthambao@gmail.com", 
@@ -14,9 +14,12 @@ export const socials = {
   instagram: "https://www.instagram.com/purple_rocks/" 
 };
 
+// `video` accepts either a local file path ("/videos/foo.mp4", served from
+// public/videos) or any YouTube URL (watch/embed/youtu.be/shorts) — VideoCard
+// detects which and renders accordingly.
 export const works = [
   {
-    id: 1, 
+    id: 1,
     title: "Mbao Framing Project", 
     category: "Video Journalism", 
     publication: "WNUR News", 
